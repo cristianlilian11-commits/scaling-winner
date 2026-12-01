@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ennyholar Collection | Contemporary Fashion</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+}
+
+/* The side panel starts closed and slides into view when its width changes. */
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  border: 0;
+  padding: 0;
+  color: #818181;
+  background: transparent;
+  font-size: 36px;
+  margin-left: 50px;
+  cursor: pointer;
+}
+
+#main {
+  transition: margin-left .5s;
+}
+
+/* Main horizontal navigation for wide screens. */
+.navbar {
+  min-height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: #111;
+}
+
+.navbar a {
+  color: #f1f1f1;
+  text-decoration: none;
+}
+
+.brand {
+  color: #f1f1f1;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.fashionlogo {
+  color: #d4a373;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 24px;
+}
+
+.navbar-links a:hover {
+  color: #bdbdbd;
+}
+
+.menu-button {
+  display: none;
+  border: 0;
+  padding: 8px;
+  color: #f1f1f1;
+  background: transparent;
+  font: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.content {
+  padding: 16px 24px;
+}
+
+.collection-intro {
+  max-width: 760px;
+  margin: 18px auto 42px;
+  text-align: center;
+}
+
+.collection-intro h2 {
+  margin: 0 0 12px;
+  color: #25211d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.collection-intro p {
+  margin: 0;
+  color: #625c55;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.fashion-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1120px;
+  gap: 28px;
+  margin: 0 auto 54px;
+}
+
+.style-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: -18px auto 28px;
+}
+
+.style-filter {
+  min-height: 40px;
+  border: 1px solid #cfc8bd;
+  padding: 0 16px;
+  color: #38332d;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.style-filter:hover,
+.style-filter[aria-pressed="true"] {
+  border-color: #27231f;
+  color: #fff;
+  background: #27231f;
+}
+
+.fashion-feature {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.fashion-feature[hidden] {
+  display: none;
+}
+
+.fashion-feature-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e8e2d9;
+  transition: transform 350ms ease;
+}
+
+.fashion-feature:hover .fashion-feature-image {
+  transform: scale(1.035);
+}
+
+.fashion-feature h3 {
+  margin: 20px 0 10px;
+  color: #25211d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.fashion-feature p {
+  margin: 0;
+  color: #625c55;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.clients-section {
+  max-width: 1120px;
+  margin: 0 auto 54px;
+  padding: 36px 0;
+  border-top: 1px solid #ded9d1;
+  border-bottom: 1px solid #ded9d1;
+}
+
+.clients-heading,
+.contact-heading {
+  margin: 0 0 12px;
+  color: #25211d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.clients-intro,
+.contact-copy {
+  max-width: 720px;
+  margin: 0;
+  color: #625c55;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.client-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 26px;
+}
+
+.client-group {
+  padding-top: 16px;
+  border-top: 2px solid #a76b3d;
+}
+
+.client-group h3 {
+  margin: 0 0 8px;
+  color: #25211d;
+  font-size: 16px;
+}
+
+.client-group p {
+  margin: 0;
+  color: #625c55;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.contact-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1120px;
+  gap: 32px;
+  margin: 0 auto 54px;
+}
+
+.contact-heading {
+  color: #25211d;
+}
+
+.contact-copy {
+  margin-bottom: 22px;
+}
+
+.contact-map-column,
+.contact-form-column {
+  min-width: 0;
+}
+
+.contact-map {
+  display: block;
+  width: 100%;
+  min-height: 380px;
+  border: 0;
+  background: #e8e2d9;
+}
+
+.contact-address {
+  margin: 14px 0 0;
+  color: #625c55;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.enquiry-form {
+  display: grid;
+  gap: 14px;
+}
+
+.enquiry-form label {
+  display: grid;
+  gap: 6px;
+  color: #38332d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.enquiry-form input,
+.enquiry-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cfc8bd;
+  border-radius: 0;
+  padding: 12px 13px;
+  color: #25211d;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+
+.enquiry-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.enquiry-form input:focus,
+.enquiry-form textarea:focus {
+  outline: 2px solid #a76b3d;
+  outline-offset: 1px;
+}
+
+.contact-submit {
+  justify-self: start;
+  min-height: 46px;
+  border: 0;
+  padding: 0 22px;
+  color: #171512;
+  background: #e2b879;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.contact-submit:hover {
+  background: #f0d2a3;
+}
+
+.site-footer {
+  padding: 46px 24px 24px;
+  color: #eee9e2;
+  background: #27231f;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  max-width: 1120px;
+  gap: 42px;
+  margin: 0 auto;
+}
+
+.footer-column h2 {
+  margin: 0 0 16px;
+  color: #e2b879;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.footer-column p,
+.footer-column address {
+  margin: 0;
+  color: #d3c9ba;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.footer-contact-list,
+.footer-links {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.footer-column a {
+  color: #eee9e2;
+  font-size: 14px;
+  line-height: 1.6;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.footer-column a:hover {
+  color: #e2b879;
+}
+
+.footer-bottom {
+  max-width: 1120px;
+  margin: 34px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid #514a41;
+  color: #bdb4a8;
+  font-size: 12px;
+}
+
+.about-row {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  max-width: 1120px;
+  min-height: 320px;
+  margin: 0 auto 54px;
+  background: #f0ede7;
+}
+
+.about-brand-panel {
+  display: flex;
+  min-height: 320px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  color: #f5f0e8;
+  background: #27231f;
+  text-align: center;
+}
+
+.about-brand-mark {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 18px;
+  color: #e2b879;
+}
+
+.about-brand-name {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.about-brand-caption {
+  margin: 8px 0 0;
+  color: #d3c9ba;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.about-copy {
+  align-self: center;
+  padding: 48px clamp(28px, 5vw, 68px);
+}
+
+.about-copy .collection-kicker {
+  margin-bottom: 12px;
+}
+
+.about-copy h2 {
+  margin: 0 0 16px;
+  color: #25211d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 400;
+}
+
+.about-copy p {
+  margin: 0;
+  color: #625c55;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* Full-width collection banner with layered slides and readable text. */
+.collection-carousel {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  color: #fff;
+  background: #27231f;
+}
+
+.collection-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 64px clamp(24px, 8vw, 120px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 600ms ease, visibility 600ms ease;
+}
+
+.collection-slide::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, rgba(14, 14, 13, .88) 0%, rgba(14, 14, 13, .62) 45%, rgba(14, 14, 13, .08) 100%);
+}
+
+.collection-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.collection-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.collection-copy {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 78%);
+}
+
+.collection-kicker {
+  margin: 0 0 18px;
+  color: #e2b879;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.collection-copy h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.04;
+}
+
+.collection-description {
+  max-width: 430px;
+  margin: 20px 0 28px;
+  color: #eee9e2;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.collection-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 22px;
+  color: #171512;
+  background: #e2b879;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.collection-cta:hover {
+  background: #f0d2a3;
+}
+
+.carousel-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(0, 0, 0, .24);
+  font-size: 24px;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.carousel-arrow:hover {
+  background: rgba(0, 0, 0, .6);
+}
+
+.carousel-previous { left: 20px; }
+.carousel-next { right: 20px; }
+
+.carousel-dots {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 24px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-dot[aria-current="true"] {
+  background: #e2b879;
+  border-color: #e2b879;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+
+/* On small screens, replace the link row with the drawer menu button. */
+@media screen and (max-width: 700px) {
+  .navbar-links {display: none;}
+  .menu-button {display: block;}
+  .collection-intro {margin: 10px auto 32px;}
+  .collection-intro h2 {font-size: 29px;}
+  .fashion-features,
+  .client-groups {grid-template-columns: 1fr;}
+  .fashion-features {gap: 32px;}
+  .style-filters {margin-top: -10px;}
+  .fashion-feature-image {aspect-ratio: 16 / 10;}
+  .clients-section {padding: 28px 0;}
+  .contact-section,
+  .footer-grid {grid-template-columns: 1fr;}
+  .contact-map {min-height: 300px;}
+  .footer-grid {gap: 30px;}
+  .about-row {grid-template-columns: 1fr;}
+  .about-brand-panel {min-height: 250px;}
+  .about-copy {padding: 34px 24px;}
+  .about-copy h2 {font-size: 30px;}
+  .collection-carousel {min-height: 500px;}
+  .collection-slide {padding: 48px 56px;}
+  .collection-slide::before {background: linear-gradient(90deg, rgba(14, 14, 13, .82), rgba(14, 14, 13, .28));}
+  .collection-copy {width: 100%;}
+  .collection-description {font-size: 15px;}
+  .carousel-arrow {top: 16px; width: 38px; height: 38px; transform: none;}
+  .carousel-previous {left: auto; right: 68px;}
+  .carousel-next {right: 20px;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-slide,
+  .collection-cta,
+  .fashion-feature-image,
+  .style-filter {transition: none;}
+}
+</style>
+</head>
+<body>
+
+<!-- Drawer navigation remains available from the menu button. -->
+<div id="mySidenav" class="sidenav">
+  <button type="button" class="closebtn" aria-label="Close navigation" onclick="closeNav()">&times;</button>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#clients">Clients</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<div id="main">
+  <!-- The main navbar shows regular links on desktop and a menu button on mobile. -->
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="#home"><span class="fashionlogo">ENNYHOLAR</span> COLLECTION</a>
+    <div class="navbar-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-button" type="button" aria-label="Open navigation" aria-controls="mySidenav" aria-expanded="false" onclick="openNav()">&#9776;</button>
+  </nav>
+
+  <!-- Carousel banner highlighting contemporary African fashion for men and women. -->
+  <section class="collection-carousel" aria-label="Featured fashion collection" aria-roledescription="carousel">
+    <article class="collection-slide is-active" aria-roledescription="slide" aria-label="1 of 3">
+      <img src="https://images.pexels.com/photos/39190692/pexels-photo-39190692/free-photo-of-stylish-young-man-in-black-blazer-indoors.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Man wearing a modern black blazer and contemporary outfit">
+      <div class="collection-copy">
+        <p class="collection-kicker">Ennyholar Collection · Menswear</p>
+        <h1>Modern style, made personal.</h1>
+        <p class="collection-description">Sharp tailoring, everyday essentials, and distinctive designs shaped by individual style and African creative heritage.</p>
+        <a class="collection-cta" href="#services">Explore the collection</a>
+      </div>
+    </article>
+    <article class="collection-slide" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+      <img src="https://images.pexels.com/photos/7428504/pexels-photo-7428504.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="African fashion model wearing a contemporary statement dress">
+      <div class="collection-copy">
+        <p class="collection-kicker">Ennyholar Collection · Womenswear</p>
+        <h1>Color with a story to tell.</h1>
+        <p class="collection-description">Contemporary womenswear, from relaxed everyday looks to statement occasion pieces, with African-inspired details.</p>
+        <a class="collection-cta" href="#services">Discover womenswear</a>
+      </div>
+    </article>
+    <article class="collection-slide" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+      <img src="https://images.pexels.com/photos/20914039/pexels-photo-20914039/free-photo-of-portrait-of-couple-standing-in-jacket-and-dress.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Stylish couple in coordinated contemporary fashion">
+      <div class="collection-copy">
+        <p class="collection-kicker">Ennyholar Collection · New season</p>
+        <h1>Made to make an entrance.</h1>
+        <p class="collection-description">Explore modern streetwear, refined tailoring, and expressive designs for every occasion.</p>
+        <a class="collection-cta" href="#services">View new arrivals</a>
+      </div>
+    </article>
+    <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous slide">&#8249;</button>
+    <button class="carousel-arrow carousel-next" type="button" aria-label="Next slide">&#8250;</button>
+    <div class="carousel-dots" aria-label="Choose a slide">
+      <button class="carousel-dot" type="button" aria-label="Show slide 1" aria-current="true"></button>
+      <button class="carousel-dot" type="button" aria-label="Show slide 2" aria-current="false"></button>
+      <button class="carousel-dot" type="button" aria-label="Show slide 3" aria-current="false"></button>
+    </div>
+  </section>
+
+  <main class="content" id="home">
+    <section id="services" aria-labelledby="services-title">
+      <header class="collection-intro">
+        <h2 id="services-title">Our Services</h2>
+        <p>Discover modern fashion alongside African-inspired design, through our academy, festival, and signature collection.</p>
+      </header>
+      <div class="style-filters" role="group" aria-label="Filter services by fashion style">
+        <button class="style-filter" type="button" data-style-filter="all" aria-pressed="true">All styles</button>
+        <button class="style-filter" type="button" data-style-filter="modern" aria-pressed="false">Modern essentials</button>
+        <button class="style-filter" type="button" data-style-filter="african" aria-pressed="false">African-inspired</button>
+      </div>
+      <div class="fashion-features" aria-label="Explore Ennyholar Collection">
+      <article class="fashion-feature" data-styles="african">
+        <img class="fashion-feature-image" src="https://images.pexels.com/photos/39289632/pexels-photo-39289632/free-photo-of-seamstress-working-with-traditional-fabrics.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="African seamstress sewing a garment with traditional fabric" loading="lazy">
+        <h3>Fashion Academy</h3>
+        <p>Learn modern pattern cutting, garment construction, styling, and textile craft, combining contemporary techniques with African-inspired materials.</p>
+      </article>
+      <article class="fashion-feature" data-styles="african">
+        <img class="fashion-feature-image" src="https://images.pexels.com/photos/29625823/pexels-photo-29625823/free-photo-of-vibrant-nigerian-fashion-show-display.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Models presenting vibrant Nigerian fashion on a runway" loading="lazy">
+        <h3>Fashion Festival</h3>
+        <p>Experience runway fashion from contemporary streetwear and modern tailoring to African-inspired couture, with creative voices from across the industry.</p>
+      </article>
+      <article class="fashion-feature" data-styles="modern">
+        <img class="fashion-feature-image" src="https://images.pexels.com/photos/12512197/pexels-photo-12512197.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Woman modeling a sleek contemporary black outfit in a studio" loading="lazy">
+        <h3>Fashion Collection</h3>
+        <p>Shop versatile modern essentials, statement streetwear, and occasion looks, with selected pieces featuring African-inspired prints and details.</p>
+      </article>
+      </div>
+    </section>
+    <section class="about-row" id="about" aria-labelledby="about-title">
+      <div class="about-brand-panel">
+        <svg class="about-brand-mark" viewBox="0 0 80 80" fill="none" role="img" aria-labelledby="ennyholar-mark-title">
+          <title id="ennyholar-mark-title">Ennyholar Collection emblem</title>
+          <path d="M40 7 67 22.5v35L40 73 13 57.5v-35L40 7Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M28 52V28h6.5l11 15V28H52v24h-6.5l-11-15v15H28Z" fill="currentColor"/>
+          <path d="M23 20h34M23 60h34" stroke="currentColor" stroke-width="1.5" opacity=".65"/>
+        </svg>
+        <p class="about-brand-name">ENNYHOLAR</p>
+        <p class="about-brand-caption">Collection · Contemporary Style</p>
+      </div>
+      <div class="about-copy">
+        <p class="collection-kicker">Our story</p>
+        <h2 id="about-title">A creative home for personal style.</h2>
+        <p>Ennyholar Collection is a fashion house and creative studio for modern clothing and African-inspired design. From sharp everyday looks to expressive occasionwear, we bring designers, makers, and style enthusiasts together to explore new ideas and celebrate the stories woven into what we wear.</p>
+      </div>
+    </section>
+    <section class="clients-section" id="clients" aria-labelledby="clients-title">
+      <h2 class="clients-heading" id="clients-title">Who we work with</h2>
+      <p class="clients-intro">We connect with people who make, share, and wear contemporary fashion, from everyday essentials and streetwear to African-inspired design. Our global style references are inspirations, not claimed clients or partners.</p>
+      <div class="client-groups">
+        <article class="client-group">
+          <h3>Global style references</h3>
+          <p>Louis Vuitton, Gucci, Dior, and Chanel are among the fashion houses whose design heritage inspires our appreciation for craft and creative expression.</p>
+        </article>
+        <article class="client-group">
+          <h3>Retail and event partners</h3>
+          <p>Boutiques, cultural organizations, and collaborators creating meaningful fashion experiences.</p>
+        </article>
+        <article class="client-group">
+          <h3>Our style community</h3>
+          <p>People looking for modern wardrobe staples, expressive occasionwear, creative learning, and African-inspired pieces.</p>
+        </article>
+      </div>
+    </section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-map-column">
+        <h2 class="contact-heading" id="contact-title">Let’s create something together.</h2>
+        <p class="contact-copy">Visit our studio in Lagos or send an enquiry about an order, academy workshop, festival participation, or creative partnership with Ennyholar Collection.</p>
+        <iframe
+          class="contact-map"
+          title="Map showing Ennyholar Collection at 9B Jubrilla Street, Moshalashi Road, Egan-Igando, Lagos, Nigeria"
+          src="https://maps.google.com/maps?q=9B%20Jubrilla%20Street%2C%20Moshalashi%20Road%2C%20Egan-Igando%2C%20Lagos%2C%20Nigeria&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <p class="contact-address">9B Jubrilla Street, Moshalashi Road,<br>Egan-Igando, Lagos, Nigeria</p>
+      </div>
+      <div class="contact-form-column">
+        <h2 class="contact-heading">Send an enquiry</h2>
+        <p class="contact-copy">Fill out the form and your email app will open with your message ready to send.</p>
+        <form class="enquiry-form" id="enquiry-form">
+          <label for="enquiry-name">Your name</label>
+          <input id="enquiry-name" name="name" type="text" autocomplete="name" required>
+
+          <label for="enquiry-email">Email address</label>
+          <input id="enquiry-email" name="email" type="email" autocomplete="email" required>
+
+          <label for="enquiry-phone">Phone number <span>(optional)</span></label>
+          <input id="enquiry-phone" name="phone" type="tel" autocomplete="tel">
+
+          <label for="enquiry-message">How can we help?</label>
+          <textarea id="enquiry-message" name="message" required></textarea>
+
+          <button class="contact-submit" type="submit">Prepare enquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <section class="footer-column" aria-labelledby="footer-about-title">
+        <h2 id="footer-about-title">About Ennyholar Collection</h2>
+        <p>Ennyholar Collection brings together modern clothing, African-inspired design, creative learning, and events for designers and fashion communities.</p>
+      </section>
+      <section class="footer-column" aria-labelledby="footer-contact-title">
+        <h2 id="footer-contact-title">Contact</h2>
+        <div class="footer-contact-list">
+          <a href="mailto:itzsemzy1@gmail.com">itzsemzy1@gmail.com</a>
+          <a href="tel:+2347062422973">07062422973</a>
+          <address>9B Jubrilla Street, Moshalashi Road,<br>Egan-Igando, Lagos, Nigeria</address>
+        </div>
+      </section>
+      <nav class="footer-column" aria-labelledby="footer-explore-title">
+        <h2 id="footer-explore-title">Explore</h2>
+        <div class="footer-links">
+          <a href="#services">Academy, Festival &amp; Collection</a>
+          <a href="#about">Our story</a>
+          <a href="#clients">Who we work with</a>
+          <a href="#contact">Send an enquiry</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-bottom">&copy; <span id="current-year"></span> Ennyholar Collection. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+// Open the drawer and move the page content aside to make room for it.
+function openNav() {
+  document.getElementById("mySidenav").style.width = "250px";
+  document.getElementById("main").style.marginLeft = "250px";
+  document.querySelector(".menu-button").setAttribute("aria-expanded", "true");
+}
+
+// Close the drawer and restore the page content to its original position.
+function closeNav() {
+  document.getElementById("mySidenav").style.width = "0";
+  document.getElementById("main").style.marginLeft= "0";
+  document.querySelector(".menu-button").setAttribute("aria-expanded", "false");
+}
+
+// Keep the active slide, its accessibility label, and the selected dot in sync.
+const collectionSlides = Array.from(document.querySelectorAll(".collection-slide"));
+const collectionDots = Array.from(document.querySelectorAll(".carousel-dot"));
+const collectionCarousel = document.querySelector(".collection-carousel");
+let activeCollectionSlide = 0;
+let carouselTimer;
+
+function showCollectionSlide(index) {
+  activeCollectionSlide = (index + collectionSlides.length) % collectionSlides.length;
+  collectionSlides.forEach((slide, slideIndex) => {
+    const isActive = slideIndex === activeCollectionSlide;
+    slide.classList.toggle("is-active", isActive);
+    slide.setAttribute("aria-hidden", String(!isActive));
+  });
+  collectionDots.forEach((dot, dotIndex) => {
+    dot.setAttribute("aria-current", String(dotIndex === activeCollectionSlide));
+  });
+}
+
+function startCarousel() {
+  window.clearInterval(carouselTimer);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    carouselTimer = window.setInterval(() => showCollectionSlide(activeCollectionSlide + 1), 6000);
+  }
+}
+
+document.querySelector(".carousel-previous").addEventListener("click", () => {
+  showCollectionSlide(activeCollectionSlide - 1);
+  startCarousel();
+});
+
+document.querySelector(".carousel-next").addEventListener("click", () => {
+  showCollectionSlide(activeCollectionSlide + 1);
+  startCarousel();
+});
+
+collectionDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => {
+    showCollectionSlide(index);
+    startCarousel();
+  });
+});
+
+collectionCarousel.addEventListener("mouseenter", () => window.clearInterval(carouselTimer));
+collectionCarousel.addEventListener("mouseleave", startCarousel);
+collectionCarousel.addEventListener("focusin", () => window.clearInterval(carouselTimer));
+collectionCarousel.addEventListener("focusout", startCarousel);
+startCarousel();
+
+// Filter service cards by their modern and African-inspired style tags.
+const styleFilterButtons = Array.from(document.querySelectorAll(".style-filter"));
+const fashionFeatureCards = Array.from(document.querySelectorAll(".fashion-feature"));
+
+styleFilterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedStyle = button.dataset.styleFilter;
+    styleFilterButtons.forEach((filterButton) => {
+      filterButton.setAttribute("aria-pressed", String(filterButton === button));
+    });
+    fashionFeatureCards.forEach((card) => {
+      const cardStyles = card.dataset.styles.split(" ");
+      card.hidden = selectedStyle !== "all" && !cardStyles.includes(selectedStyle);
+    });
+  });
+});
+
+// Compose an enquiry email using the contact form fields.
+document.getElementById("enquiry-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const subject = encodeURIComponent("Ennyholar Collection enquiry");
+  const message = [
+    `Name: ${formData.get("name")}`,
+    `Email: ${formData.get("email")}`,
+    `Phone: ${formData.get("phone") || "Not provided"}`,
+    "",
+    formData.get("message")
+  ].join("\n");
+  window.location.href = `mailto:itzsemzy1@gmail.com?subject=${subject}&body=${encodeURIComponent(message)}`;
+});
+
+document.getElementById("current-year").textContent = new Date().getFullYear();
+</script>
+   
+</body>
